@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>JAVID 20.0</title><style>
+:root{color-scheme:dark;--bg:#061426;--bg2:#0B1F38;--ac:#268BFF;--tx:#fff;--sv:#b8c4d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%);color:var(--tx);font-family:"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none}
+.s{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;overflow-y:auto}.s.on{opacity:1;visibility:visible}
+.card{width:100%;max-width:520px;margin:auto;padding:34px 26px;border-radius:24px;background:rgba(11,31,56,.55);backdrop-filter:blur(16px);border:1px solid rgba(38,139,255,.45);box-shadow:0 0 40px rgba(38,139,255,.2),inset 0 0 30px rgba(38,139,255,.06);text-align:center}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.25;margin:0 0 14px;font-weight:700;letter-spacing:.3px}.sub{color:var(--sv);margin:0 0 24px;line-height:1.5}
+input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid rgba(38,139,255,.5);background:rgba(6,20,38,.8);color:#fff;font-size:16px;outline:0;text-align:center}input:focus{box-shadow:0 0 18px rgba(38,139,255,.6)}
+button{margin-top:14px;padding:14px 26px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--ac),#5a6bff);color:#fff;font-weight:700;letter-spacing:1.5px;font-size:14px;cursor:pointer;box-shadow:0 0 24px rgba(38,139,255,.5);transition:transform .2s}button:active{transform:scale(.96)}
+button.g{background:transparent;border:1px solid rgba(38,139,255,.6);box-shadow:none;margin:14px 5px 0}
+#err{color:#ff7a90;min-height:22px;margin-top:12px;font-size:14px}
+.ring{width:64px;height:64px;border-radius:50%;border:3px solid rgba(38,139,255,.2);border-top-color:var(--ac);animation:sp 1s linear infinite;margin:0 auto 18px}@keyframes sp{to{transform:rotate(360deg)}}
+.eyebrow{letter-spacing:5px;font-size:11px;color:var(--ac);margin-bottom:10px}.un{font-size:20px;font-weight:700;margin-bottom:16px;word-break:break-all}
+#msg{min-height:120px;text-align:left;line-height:1.75;font-size:17px;color:#e8eefb;white-space:pre-wrap;font-family:Georgia,serif}
+#end{opacity:0;transition:opacity 1.2s;margin-top:18px}#end.on{opacity:1}.end{color:var(--sv);font-style:italic;line-height:1.6}.sig{margin-top:12px;font-weight:700;letter-spacing:2px}
+.love .card{border-color:rgba(176,120,255,.6);box-shadow:0 0 60px rgba(150,90,255,.35),inset 0 0 40px rgba(38,139,255,.1);background:rgba(25,18,60,.55)}.love #msg{font-family:"Brush Script MT","Snell Roundhand",cursive;font-size:22px;color:#efe6ff}.love .eyebrow{color:#c9a4ff}
+.heart{display:none;width:46px;height:46px;margin:0 auto 14px;position:relative;animation:hb 1.4s infinite}.love .heart{display:block}.heart:before,.heart:after{content:"";position:absolute;left:23px;top:0;width:23px;height:37px;border-radius:23px 23px 0 0;background:linear-gradient(#ff7ad9,#8a5cff);transform:rotate(-45deg);transform-origin:0 100%;filter:drop-shadow(0 0 12px #b078ff)}.heart:after{left:0;transform:rotate(45deg);transform-origin:100% 100%}@keyframes hb{50%{transform:scale(1.18)}}
+.spark .card{border-color:#ffc857;box-shadow:0 0 50px rgba(255,200,87,.3)}.spark .eyebrow{color:#ffc857}
+#mu{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;margin:0;padding:9px 13px;z-index:5;font-size:16px;letter-spacing:0}
+</style></head><body><canvas id="c"></canvas><button id="mu" class="g" aria-label="music">🔇</button>
+<div class="s on" id="ld"><div class="card"><div class="ring"></div><div class="eyebrow">JAVID 20.0</div><div class="sub" style="margin:0">Preparing something personal…</div></div></div>
+<div class="s" id="lg"><div class="card"><div class="eyebrow">28 · 11 · 2026</div><h1>Someone made my 20th birthday special. Now it’s my turn.</h1><p class="sub">Enter your Instagram username. I’ve got a personal message waiting for you.</p><input id="in" placeholder="Enter your Instagram username..." autocapitalize="off" autocomplete="off" spellcheck="false"><div id="err"></div><button id="go">REVEAL MY MESSAGE →</button></div></div>
+<div class="s" id="rv"><div class="card"><div class="heart"></div><div class="eyebrow">A LITTLE SOMETHING FOR YOU</div><div class="un" id="un"></div><div id="msg"></div><div id="end"><div class="end">Your wish made my day a little more special. Thank you for being part of my journey.</div><div class="sig">— JAVID | 20.0</div><button class="g" id="cp">COPY</button><button class="g" id="rp">↻ REPLAY</button></div></div></div>
+<script>
+const M={
+"21nachiketpatil":"You wished me early enough to make me suspicious of how organised you are. Respect, and thank you.",
+"_____nitin__18":"Nitin, that many underscores and still the most reliable name in my notifications. Thanks, brother.",
+"__kaushik__05__":"Your wish reached me between the cake and the chaos, and honestly it was the sweeter one.",
+"__prajwal__01":"Number one in the username, number one in the wishes list. Thank you, Prajwal.",
+"_..mikey__17":"Mikey, some people just show up on time without being asked. You’re one of them. Thank you.",
+"_.abhi._.44":"Abhi, forty-four reasons I smiled today and your message was definitely one of them.",
+"_akash._01_":"Akash, you remembered. In a world of reminders, that still means something. Thank you.",
+"_firoz_7":"Firoz, lucky number seven, lucky me. Your wish landed right where it should.",
+"_imakash_t_":"If wishes were treats, yours would be the good kind that disappears first. Thanks, Akash.",
+"_its.pratik_96k":"Pratik, it was never just a text from you. It always feels like a hand on the shoulder. Thank you.",
+"_madhusudannn_":"Madhusudan, I counted the n’s and the wish was worth every single one. Thank you.",
+"_mahantesh_patil.18":"Mahantesh, a calm, steady friend and a wish to match. I appreciate you more than I say.",
+"_mali_collection_01":"Your collection grew by one thing today: a very grateful friend. Thank you.",
+"_mallu_kannur_28":"Kannur sent me love today and it came all the way to my phone. Thank you, my friend.",
+"_sachin_k07":"Sachin, a cricket fan would call that wish a straight drive. Four runs to my heart.",
+"_skyyy_xt":"Sky-high wishes from a sky-high friend. Thank you for lifting my day.",
+"_subbu18":"Subbu, eighteen or twenty, you always say the right thing. Thanks for remembering.",
+"_.prajwal__007":"Agent 007 delivered the mission perfectly. Wish received, heart softened. Thank you, Prajwal.",
+"_.shravan.18":"Shravan, your wish was short and sincere, which is exactly how I like them.",
+"aaafiyaaa.24":"Afiya, some wishes arrive as words. Yours arrived as a feeling, and I am still holding it.\n\nYou are not only a part of my day. You are the quiet reason ordinary hours turn golden: a late message, a small laugh, a silence that never feels empty. You make the smallest moments feel like they were meant to happen.\n\nI turned twenty today, and the best gift was knowing you were thinking of me. Thank you for being my love, my calm, my everything. Whatever years come next, you will always be the softest, brightest place in my story.",
+"aatifsavanur88":"Aatif, a double-eight kind of friend: balanced, steady and always on time. Thanks, bro.",
+"aayush_p_.1008":"Aayush, you wished me and my whole evening got lighter. That’s a rare talent.",
+"abdul_mj7":"Abdul, thank you for the wish. May life repay you with the same warmth you gave me.",
+"adarsh_18_a_h":"Adarsh, I read your message twice, and not because I missed something. I just liked it.",
+"adarsh_mugalolli_1008":"Adarsh, that long username and that short, sweet wish. Both unforgettable. Thanks, bro.",
+"adarshfit":"Fit in the gym, fit in my life. Thank you for the wish, Adarsh. Gains all round.",
+"ajay_zalaki_18_24":"Ajay, eighteen to twenty-four numbers aside, you’re one friend I’d count twice. Thank you.",
+"ajeet_kharat__07":"Ajeet, you came in with a wish and left me grinning. Mission accomplished, thank you.",
+"akshayasme":"Akshaya, your wish felt like sunshine through a window. Thank you for brightening my day.",
+"amit_chavan_00":"Amit, double zero but a hundred percent appreciated. Thanks for the birthday love.",
+"aryagshet":"Arya, a classy wish from a classy person. I’m honoured you remembered.",
+"atharv_badiger":"Atharv, your message was the kind you screenshot in your heart. Thank you.",
+"avinash_pawar_46":"Avinash, forty-six messages could not outshine yours. Thank you for remembering me.",
+"axay47_":"Axay, I’m not saying you’re the best, but your wish made it into my highlights. Thanks.",
+"ayan.m_25":"Ayan, thank you for the wish. Twenty is lovely, but twenty with friends like you is better.",
+"ayub.mujawar.94651":"Ayub, five digits of numbers and one big-hearted wish. Thank you, truly.",
+"basavaraz":"Basavaraj, one line from you carries more warmth than most speeches. Thank you.",
+"bharat._.m55":"Bharat, a double-five of gratitude coming your way. Your wish meant a lot.",
+"bhuvi_amin09":"Bhuvi, your wish arrived like a surprise slice of cake. Thank you for the sweetness.",
+"chandan_ky_":"Chandan, simple and sincere, just like you. Thanks for making my day.",
+"chandankrao00":"Chandan, you don’t overdo it, and that’s why it feels real. Thank you, my friend.",
+"chandrakant_.patil":"Chandrakant, a wish with such honest warmth deserves a proper thank-you. Here it is.",
+"chetu_mb_07":"Chetu, you’ve been in the background of many good days. Thank you for being in this one.",
+"chikkayya_m_18":"Chikkayya, eighteen reasons to smile today and your message is the first of them.",
+"darshan_namad_10":"Darshan, a perfect ten for the wish. I’m keeping the score, don’t worry.",
+"darshan_padasalagi01":"Darshan, you texted, and my phone felt luckier. Thank you for the thought.",
+"darshan_terdal_17":"Another Darshan, another wish that made me smile. I have good luck with Darshans.",
+"darshuuu_jain":"Darshu, your wish was warm enough to melt the whole cake. Thank you, Jain saab.",
+"darshyaa_25t":"Darshya, the sweetest messages are the ones that arrive without fuss. Thanks for yours.",
+"dedly_halesh_ka_14":"Halesh, deadly in name, gentle in heart. Your wish hit me right where it counts.",
+"devils_of_jkd_ka_48":"Devil by username, angel by action. Thank you for the wish, my friend.",
+"dhanarajr2007":"Dhanaraj, born in 2007 and still more mature than half of us. Thanks for the wish.",
+"dhanushganiga_01":"Dhanush, you aimed true like an archer and your wish hit the target. Thank you.",
+"do_or_die_ak_07":"Do or die, and you chose to wish me. Best decision of the day. Thanks, AK.",
+"faizan__618":"Faizan, you made 28 November a little louder in the best way. Thank you.",
+"fi__roz07":"Firoz, two underscores, one big heart. Thank you for thinking of me today.",
+"gane__achar":"Ganesh, the one who always knows what to say and when. Thank you, Achar.",
+"goutham_devadiga_03":"Goutham, you remembered without a reminder, and that is rarer than gold. Thank you.",
+"its_me_basu__09":"Basu, it’s me too, saying thank you for the wish. We’re even now, almost.",
+"its__sanket___96k":"Sanket, three underscores couldn’t hide that big-hearted wish. Thank you.",
+"itz_annappa_k19":"Annappa, your message was quiet, sincere and perfectly timed. Thank you, my friend.",
+"itz_mallikarjun_99":"Mallikarjun, ninety-nine problems and a wish ain’t one. Thank you from the heart.",
+"itz_vishal_teli_":"Vishal, you wished and the day brightened. I’m collecting such moments, thank you.",
+"itzz_parashu01":"Parashu, an extra z and an extra-warm wish. Thank you for making my day.",
+"jayantmudhol333":"Jayant, triple threes, triple thanks. Your message meant more than you know.",
+"jyotiba2004":"Jyotiba, a fellow 2004 kid who remembered. We’re the best batch, thank you.",
+"king_varnya":"A king’s wish for a friend’s birthday. I accept the honour, Varnya. Thank you.",
+"kiran_unbothered":"Kiran, you stay unbothered but you still never miss the important days. Thank you.",
+"l_sharath_l":"Sharath, a wish from you is like a quiet song. Calm and exactly what I needed.",
+"likhita_v19":"Likhita, thank you for the kindest message. It stayed in my mind all day.",
+"lk_laxman27":"Laxman, your wish was loyal, just like you. I’m glad you’re around.",
+"mahesh_halaki_17":"Mahesh, you remembered, and I won’t forget that. Thank you, friend.",
+"md_zaki_mahdigar":"Zaki, a wish like yours leaves a proper good mark on a day. Thank you.",
+"mmnnjju_":"A name that’s a mystery, a wish that’s clear. Thank you for your warmth.",
+"mohammad_fazal_18":"Fazal, you made my twentieth feel a little more complete. Thank you, brother.",
+"mohiz_k_":"Mohiz, short username, big heart. Thanks for the wish.",
+"mr.bharath_x1875":"Mr. Bharath, your wish was the polished kind: sincere, clean and classy. Thank you.",
+"mr_amith_yadav":"Amith, thank you. People like you make birthdays feel like a family event.",
+"mr_bahubali_896":"A Bahubali-sized thank you for a Bahubali-sized heart. Your wish carried weight.",
+"mr_jayramm.o7":"Jayram, you wished me with real warmth, and I felt it all the way here. Thanks.",
+"mr_kalmesh_17":"Kalmesh, seventeen of you would make a great team. One of you made my day.",
+"mr_preetu_208":"Preetu, I’d say I’m surprised, but you’ve always been thoughtful. Thank you.",
+"mr_revanasidda_m":"Revanasidda, a wish with respect and love. I felt both. Thank you.",
+"mr_rohit_jadhav96k_":"Rohit, a captain’s kind of wish, calm and confident. Thank you, bro.",
+"mr_sourabh_05_":"Sourabh, thanks for the wish. It turned a regular day into a nice one.",
+"naga__saligrama_":"Naga, you carry warmth from Saligrama and it reached my screen. Thank you.",
+"nahim___01":"Nahim, a wish from you feels like a small win. Thank you for it.",
+"nawazz.walikarr":"Nawaz, two z’s of style and one wish of substance. Thank you.",
+"omkar.biradar12":"Omkar, you’re the reason my notifications felt personal today. Thank you.",
+"omkar_j_k003":"Omkar, zero-zero-three, licence to make people smile. Thanks for the wish.",
+"pajju.___":"Pajju, you didn’t say much but it said everything. Thank you.",
+"pars_u5":"Parsu, you showed up like you always do, quietly and right on time. Thank you.",
+"pavan_.x33":"Pavan, thank you. Some people are rare, and so are wishes as genuine as yours.",
+"pavan__45y._":"Pavan, your wish arrived and even the cake looked happier. Thank you.",
+"piyush_.patil15":"Piyush, a gentle wish from a gentle friend. I’m grateful for both.",
+"pramod_094_":"Pramod, you made twenty feel good, even great. Thank you for remembering.",
+"prashant__aigali":"Prashant, your birthday wish was like a warm tea on a cold day. Thank you.",
+"praveen._.cs":"Praveen, you debug my day the way you debug code: patiently and perfectly. Thank you.",
+"prince_guru62":"Guru, a prince’s wish for a happy birthday. I am humbled, thank you.",
+"r0h4n_sindhoor":"Rohan, you spelled yourself with numbers and still wrote the wish with heart. Thank you.",
+"rahul_sindhur_07":"Rahul, number seven always brings luck, and so did you today. Thanks.",
+"rama_kshatriya_":"Rama, you wished me with strength and kindness. A noble combination. Thank you.",
+"rare_breed._.05":"A rare breed indeed, and so is a friend like you. Thank you for the wish.",
+"reelzooo_":"Reels may come and go, but a friend who wishes you is forever. Thank you.",
+"rehanmulla07_":"Rehan, you sent me joy in a single message. That’s real talent, thank you.",
+"reyan_o77":"Reyan, I read your wish and took a proud breath. Thank you, truly.",
+"rizzzz_57":"The rizz is strong, but the heart is stronger. Thanks for the wish, my friend.",
+"rlmulla__09":"Mulla, you’re one of those names I’m happy to see in my notifications. Thank you.",
+"rohithgowda_12":"Rohith, thanks for remembering. It’s a small act that carries a big heart.",
+"s.b.gavane":"S.B., your wish was brief, honest and kind, the best three qualities. Thank you.",
+"s_a_j_i_dn":"Saji, with every underscore you add a bit more mystery, and every wish adds more joy. Thank you.",
+"sahanagowdaa.___":"Sahana, your words felt like the first light of a good morning. Thank you for them.",
+"sammedpadasalagi_18":"Sammed, your wish made my day feel properly celebrated. Thank you, truly.",
+"sanjay_07_rathod":"Sanjay, thanks for the wish. Like a good friend, it showed up and stayed in my mind.",
+"sanskar.metri":"Sanskar, true to your name, your wish was full of grace. Thank you.",
+"santosh_s_bagali":"Santosh, your name means joy and you brought exactly that. Thank you.",
+"shahidmulla08":"Shahid, a message from you always lands softly and stays long. Thank you.",
+"shankargouda._":"Shankar, a few kind words from you lifted this entire day. Thank you, brother.",
+"sharad_413":"Sharad, I’m not sure what 413 means, but I know your wish meant a lot. Thank you.",
+"shareef__369":"Shareef, three, six, nine, and a perfect wish. Thank you, my friend.",
+"sharuuu__17___":"Sharu, how many underscores can one wish survive? Yours made it with flying colours. Thank you.",
+"shashi_8585":"Shashi, you’ve been one of the good constants. Thank you for adding to my day.",
+"shivu._n_m":"Shivu, your wish came wrapped in warmth and I opened it with a smile. Thank you.",
+"shiven.mp4":"Shiven, you’re the clip I’d replay. Thank you for the wish, it’s on loop in my head.",
+"shivenn.xx.n7":"Shiven, an extra n and an extra thank you. You made my day sparkle.",
+"shreekanth__eni":"Shreekanth, you didn’t have to, but you did, and that’s what makes it count. Thank you.",
+"shrishail__sg__":"Shrishail, your wish arrived like a calm tide. Thank you for the peace and the joy.",
+"siddapurprajwal404":"Prajwal, error 404: words not found for how thankful I am. Thanks anyway.",
+"sky__one8":"Sky, one more reason to look up and smile today. Thank you for the wish.",
+"soham_x_patil":"Soham, an X factor of a friend. Your wish added to my happiest day.",
+"soul_crusher143":"A name that sounds scary, a wish that felt like a hug. Thank you, friend.",
+"sourabh_bm_7":"Sourabh, you’re in the lucky seventh position of my gratitude list, which is the best spot. Thank you.",
+"sumit__.patil":"Sumit, a gentle thank-you to a thoughtful friend. Your wish meant a lot.",
+"thevismayy":"The Vismay, the one and only. Thank you for the wish that made me grin.",
+"varnyaa4six":"Varnya, four and six, the cricketer in you hit it out of the park. Thank you.",
+"varsshhan":"Varshan, even your username had extra effort, and so did your wish. Thank you.",
+"venu_patil_111":"Venu, triple ones, triple thanks. You made my twentieth a bit brighter.",
+"vijay_zalaki_07":"Vijay, a victory in name and in spirit. Thank you for celebrating my day.",
+"vikas_m_06":"Vikas, you’ve always shown up for people and today it was me. Thank you.",
+"vinay__sb":"Vinay, humble as ever, kind as always. Thank you for the birthday love.",
+"vismaysanganl":"Vismay, thank you. A wish from you is a story I’ll be telling for a while.",
+"vrushabhanath__1008":"Vrushabha, a bull’s strength and a gentle heart. Thank you for the wish.",
+"wishmaster89040":"The Wishmaster himself wished me. That’s like getting a blessing from the source. Thank you.",
+"x_mr_sachin_pawar_24":"Sachin, a name with this much history and a wish with this much heart. Thank you.",
+"youknowwim.07":"You know who I am, and I know who you are: a friend who remembered. Thank you.",
+"zaheer____11":"Zaheer, your wish was straightforward, honest and warm, like you. Thank you.",
+"zaid12316":"Zaid, a handful of numbers and a fistful of warmth. Thank you for the wish.",
+"biryaniholic__":"Biryani-holic, you’re the only person who could wish me and still make me hungry. Your message was the extra masala on my day: unexpected, warm and impossible to forget. Consider this your official invitation: next biryani is on me, and the leg piece is yours. Thank you for making twenty taste so good."};
+const $=i=>document.getElementById(i),S=['ld','lg','rv'];
+function show(i){S.forEach(x=>$(x).classList.toggle('on',x==i))}
+let T,cur;
+function reveal(k){cur=k;const d=document.body.classList;d.remove('love','spark');if(k=='aaafiyaaa.24')d.add('love');if(k=='biryaniholic__')d.add('spark');
+$('un').textContent='@'+k;$('msg').textContent='';$('end').classList.remove('on');show('rv');burst();
+const t=M[k];let n=0;clearInterval(T);setTimeout(()=>{T=setInterval(()=>{$('msg').textContent=t.slice(0,++n);if(n>=t.length){clearInterval(T);$('end').classList.add('on')}},k=='aaafiyaaa.24'?55:32)},900)}
+function go(){const k=$('in').value.trim().toLowerCase().replace(/^@/,'');
+if(Object.prototype.hasOwnProperty.call(M,k)){$('err').textContent='';reveal(k)}else $('err').textContent='Username not found. Check the spelling and try again.'}
+$('go').onclick=go;$('in').onkeydown=e=>{if(e.key=='Enter')go()};
+$('rp').onclick=()=>reveal(cur);$('cp').onclick=()=>{const x='@'+cur+'\n\n'+M[cur]+'\n\n— JAVID | 20.0';try{navigator.clipboard.writeText(x);$('cp').textContent='COPIED ✓';setTimeout(()=>$('cp').textContent='COPY',1500)}catch(e){}};
+setTimeout(()=>show('lg'),2200);
+// particles
+const cv=$('c'),x=cv.getContext('2d');let P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<55;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,v:Math.random()*.4+.1,o:Math.random()*.6+.2});
+function burst(){const l=document.body.classList.contains('love');for(let i=0;i<40;i++)P.push({x:innerWidth/2,y:innerHeight/2,r:Math.random()*3+1,v:Math.random()*1.5+.3,o:1,b:1,a:Math.random()*6.28,c:l?'#c9a4ff':'#ffc857'})}
+(function f(){x.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>!p.b||p.o>0.02);P.forEach(p=>{if(p.b){p.x+=Math.cos(p.a)*p.v*3;p.y+=Math.sin(p.a)*p.v*3;p.o*=.97}else{p.y-=p.v;if(p.y<0)p.y=innerHeight}
+x.globalAlpha=p.o;x.fillStyle=p.c||(document.body.classList.contains('love')?'#c9a4ff':'#268BFF');x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()});requestAnimationFrame(f)})();
+// music
+let ac,on=0,og=[];
+$('mu').onclick=()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);[220,277.2,329.6,440].forEach(f=>{const o=ac.createOscillator();o.type='sine';o.frequency.value=f;o.connect(g);o.start()});og=g}
+on=!on;og.gain.setTargetAtTime(on?.05:0,ac.currentTime,.5);if(ac.state=='suspended')ac.resume();$('mu').textContent=on?'🔊':'🔇'};
+</script></body></html>
